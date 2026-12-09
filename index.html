@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Rescue – Food Waste Reduction and Plantation</title>
+  <meta name="description" content="An interactive student educational website teaching how to reduce food waste, rescue surplus food safely, make compost, and support plantations and community gardens.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Skip to main content</a>
+
+  <!-- Top Navigation & Progress Bar (hidden on Login screen, shown after login/guest) -->
+  <header class="site-header" id="site-header" hidden>
+    <div class="container header-inner">
+      <button type="button" class="brand-btn" id="header-home-btn" aria-label="Return to Welcome page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="17" fill="#E6F2E4" stroke="#2D6A4F" stroke-width="1.5"/>
+            <path d="M18 26C18 26 26.5 21 26.5 13.5C26.5 10.2 24 8 21 8C19.2 8 18 9.2 18 9.2C18 9.2 16.8 8 15 8C12 8 9.5 10.2 9.5 13.5C9.5 21 18 26 18 26Z" fill="#52B788" fill-opacity="0.3" stroke="#2D6A4F" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M18 25.5V12.5" stroke="#1B4332" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M18 16.5C19.8 14.8 22 14.3 23.5 14.3" stroke="#1B4332" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M18 19.2C16.2 17.6 14.2 17.2 12.8 17.2" stroke="#1B4332" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Food Rescue</strong>
+          <small>Waste Reduction &amp; Plantation</small>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <span class="user-pill" id="user-greeting-pill">Learner</span>
+        <button type="button" class="btn-outline-sm" id="nav-home-btn">Home</button>
+        <button type="button" class="btn-outline-sm" id="nav-modules-toggle" aria-expanded="false" aria-controls="module-drawer">
+          Modules
+        </button>
+        <button type="button" class="btn-outline-sm btn-quiet" id="logout-btn">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Learning Progress Strip (shown on module pages) -->
+    <div class="progress-strip" id="progress-strip" hidden>
+      <div class="container progress-inner">
+        <div class="progress-meta">
+          <span class="progress-step-label" id="progress-step-label">Module 1 of 9</span>
+          <span class="progress-module-title" id="progress-module-title">Food Waste Problem</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Module Map for Revisiting Completed Modules -->
+    <nav class="module-drawer" id="module-drawer" aria-label="Module navigation" hidden>
+      <div class="container drawer-inner">
+        <div class="drawer-header">
+          <strong>Learning Path — Jump to Welcome or Any Visited Module</strong>
+          <button type="button" class="btn-text-close" id="close-drawer-btn" aria-label="Close module menu">&times; Close</button>
+        </div>
+        <ol class="module-pill-list" id="module-pill-list"></ol>
+      </div>
+    </nav>
+  </header>
+
+  <main id="app-main" tabindex="-1">
+    <!-- ====================================================================
+         PAGE 0: LOGIN / CREATE ACCOUNT / GUEST (DEMO ONLY)
+         ==================================================================== -->
+    <section class="page-view is-active" id="page-login" data-page="login" aria-labelledby="login-title">
+      <div class="container login-layout">
+        <div class="login-hero">
+          <span class="eyebrow">Interactive Student Project</span>
+          <h1 id="login-title">Food Rescue – Food Waste Reduction and Plantation</h1>
+          <p class="lead">
+            Welcome! Explore step by step how rescuing surplus food, handling meals safely, and turning suitable kitchen scraps into compost can help neighbors and support community plantations and gardens.
+          </p>
+
+          <div class="illustration-card">
+            <img
+              src="assets/hero-food-rescue.jpg"
+              alt="Community volunteers carrying baskets of fresh rescued produce alongside leafy green plants and young fruit trees"
+              width="680"
+              height="520"
+            >
+          </div>
+
+          <div class="demo-notice" role="note">
+            <strong>Demo Login Notice:</strong> This login is a simulation for an educational student project. No real passwords or personal data are saved, stored, or sent to any server.
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true">Login</button>
+            <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Create Account</button>
+          </div>
+
+          <h2 id="auth-heading">Sign In to Start Learning</h2>
+          <p class="auth-subtitle" id="auth-subtitle">
+            Enter any demo name, email, and password below, or continue straight as a guest.
+          </p>
+
+          <form id="auth-form" novalidate>
+            <div class="form-group">
+              <label for="auth-name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="auth-name" name="name" placeholder="e.g., Aarav Sharma" autocomplete="off" required>
+              <span class="field-error" id="auth-name-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="auth-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="auth-email" name="email" placeholder="e.g., aarav@student.edu" autocomplete="off" required>
+              <span class="field-error" id="auth-email-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="auth-password">Password <span class="req" aria-hidden="true">*</span></label>
+              <input type="password" id="auth-password" name="password" placeholder="Minimum 4 characters (demo only)" autocomplete="off" required>
+              <span class="field-error" id="auth-password-error" role="alert"></span>
+            </div>
+
+            <div class="form-group" id="confirm-password-group" hidden>
+              <label for="auth-confirm-password">Confirm Password <span class="req" aria-hidden="true">*</span></label>
+              <input type="password" id="auth-confirm-password" name="confirmPassword" placeholder="Re-enter demo password" autocomplete="off">
+              <span class="field-error" id="auth-confirm-error" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">Login</button>
+
+            <div class="form-status" id="auth-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="auth-divider"><span>or</span></div>
+
+          <div class="auth-secondary-actions">
+            <button type="button" class="btn btn-secondary btn-full" id="switch-to-register-btn">Create Account</button>
+            <button type="button" class="btn btn-earth btn-full" id="guest-btn">Continue as Guest</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 1: WELCOME PAGE (AFTER LOGIN / GUEST)
+         ==================================================================== -->
+    <section class="page-view" id="page-welcome" data-page="welcome" aria-labelledby="welcome-title" hidden>
+      <div class="container welcome-wrapper">
+        <div class="welcome-banner">
+          <span class="eyebrow">Hello, <span id="welcome-user-name">Guest</span>!</span>
+          <h1 id="welcome-title">Food Rescue – Food Waste Reduction and Plantation</h1>
+          <p class="lead">
+            Welcome to your guided learning journey. Across short, easy-to-read pages, you will learn why food waste happens, how surplus food can be shared responsibly, how suitable food scraps turn into compost, and how community members support local plantations and gardens.
+          </p>
+          <div class="welcome-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" id="start-learning-btn">
+              Start Learning &rarr;
+            </button>
+            <span class="welcome-time-note">9 short steps &middot; Self-paced &middot; Includes a friendly quiz</span>
+          </div>
+        </div>
+
+        <h2 class="sub-heading">What You Will Explore</h2>
+        <div class="overview-grid" id="welcome-overview-grid">
+          <!-- Populated dynamically from MODULES so links and completion badges stay in sync -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 2 (MODULE 1): FOOD WASTE PROBLEM
+         ==================================================================== -->
+    <section class="page-view" id="page-problem" data-page="problem" aria-labelledby="problem-title" hidden>
+      <div class="container module-container">
+        <div class="module-header">
+          <span class="module-badge">Module 1 of 9 &middot; Understanding the Issue</span>
+          <h1 id="problem-title">The Food Waste Problem</h1>
+          <p class="lead">
+            Every day, good food is thrown away at homes, shops, farms, and events—often while neighbors could use extra meals and local soils need organic nutrients.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="content-card">
+            <h2>Common Causes of Food Waste</h2>
+            <ul class="icon-list">
+              <li>
+                <span class="emoji-badge" aria-hidden="true">&#128722;</span>
+                <div>
+                  <strong>Buying Too Much:</strong> Shopping without a list or purchasing large packs that spoil before they can be cooked.
+                </div>
+              </li>
+              <li>
+                <span class="emoji-badge" aria-hidden="true">&#127813;</span>
+                <div>
+                  <strong>Appearance Standards:</strong> Perfectly wholesome fruits and vegetables left behind simply for being oddly shaped or slightly bruised.
+                </div>
+              </li>
+              <li>
+                <span class="emoji-badge" aria-hidden="true">&#10052;&#65039;</span>
+                <div>
+                  <strong>Storage Mistakes:</strong> Keeping produce in the wrong spot or forgetting leftovers at the back of the fridge.
+                </div>
+              </li>
+              <li>
+                <span class="emoji-badge" aria-hidden="true">&#127858;</span>
+                <div>
+                  <strong>Extra Event Portions:</strong> Surplus trays of food prepared at school gatherings, bakeries, or community events.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="content-card earth-card">
+            <h2>Why Reducing Food Waste Matters</h2>
+            <div class="diagram-stack" aria-label="Impact diagram">
+              <div class="diagram-box">
+                <span class="diagram-icon" aria-hidden="true">&#128167;</span>
+                <div>
+                  <strong>Saves Water &amp; Energy</strong>
+                  <p>Growing, transporting, and cooking food takes clean water, soil nutrients, and energy. Saving food saves those resources too.</p>
+                </div>
+              </div>
+              <div class="diagram-arrow" aria-hidden="true">&darr;</div>
+              <div class="diagram-box">
+                <span class="diagram-icon" aria-hidden="true">&#127758;</span>
+                <div>
+                  <strong>Cuts Landfill Methane</strong>
+                  <p>When buried in landfills without oxygen, rotting food creates methane, a greenhouse gas that warms the planet.</p>
+                </div>
+              </div>
+              <div class="diagram-arrow" aria-hidden="true">&darr;</div>
+              <div class="diagram-box">
+                <span class="diagram-icon" aria-hidden="true">&#127793;</span>
+                <div>
+                  <strong>Supports People &amp; Soil</strong>
+                  <p>Checked surplus food can nourish communities, while suitable plant scraps can build rich soil for plantations.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-nav-bar" data-nav-mount></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 3 (MODULE 2): HOW FOOD RESCUE WORKS
+         ==================================================================== -->
+    <section class="page-view" id="page-rescue" data-page="rescue" aria-labelledby="rescue-title" hidden>
+      <div class="container module-container">
+        <div class="module-header">
+          <span class="module-badge">Module 2 of 9 &middot; The Rescue Chain</span>
+          <h1 id="rescue-title">How Food Rescue Works</h1>
+          <p class="lead">
+            Food rescue connects people who have extra wholesome food with volunteers and community groups who can deliver it promptly and safely.
+          </p>
+        </div>
+
+        <div class="diagram-flow-card">
+          <h2>Step-by-Step Food Rescue Diagram</h2>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <div class="flow-svg" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="8" y="16" width="32" height="22" rx="4" fill="#DFF0DC" stroke="#2D6A4F" stroke-width="2"/>
+                  <path d="M16 16V12C16 9.8 17.8 8 20 8H28C30.2 8 32 9.8 32 12V16" stroke="#2D6A4F" stroke-width="2"/>
+                  <path d="M19 27L23 31L30 23" stroke="#1B4332" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>1. Identify &amp; Check Surplus</h3>
+              <p>A bakery, market, farm, or household spots extra items and checks packaging, freshness, and storage temperature.</p>
+            </div>
+
+            <div class="flow-connector" aria-hidden="true">&rarr;</div>
+
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <div class="flow-svg" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="16" fill="#DFF0DC" stroke="#2D6A4F" stroke-width="2"/>
+                  <path d="M16 25H32M24 17V33" stroke="#2D6A4F" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>2. Match &amp; Schedule Pickup</h3>
+              <p>The donor shares details (type, quantity, location) so a nearby volunteer can confirm a quick pickup window.</p>
+            </div>
+
+            <div class="flow-connector" aria-hidden="true">&rarr;</div>
+
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <div class="flow-svg" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M8 30H30V16H14L8 24V30Z" fill="#DFF0DC" stroke="#2D6A4F" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M30 20H37L41 25V30H30V20Z" fill="#E9C46A" fill-opacity="0.45" stroke="#2D6A4F" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="15" cy="33" r="3.5" fill="#1B4332"/>
+                  <circle cx="35" cy="33" r="3.5" fill="#1B4332"/>
+                </svg>
+              </div>
+              <h3>3. Safe Transport</h3>
+              <p>Volunteers use clean containers or insulated bags to move food promptly while following local food-safety rules.</p>
+            </div>
+
+            <div class="flow-connector" aria-hidden="true">&rarr;</div>
+
+            <div class="flow-step">
+              <div class="flow-num">4</div>
+              <div class="flow-svg" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 38C24 38 36 30.5 36 20C36 14.5 31.5 10 26 10C24 10 24 12 24 12C24 12 24 10 22 10C16.5 10 12 14.5 12 20C12 30.5 24 38 24 38Z" fill="#DFF0DC" stroke="#2D6A4F" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>4. Inspect &amp; Share</h3>
+              <p>Community kitchens and food pantries review items again upon arrival before sharing them with neighbors.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="safety-callout" role="note">
+          <span class="callout-icon" aria-hidden="true">&#128737;&#65039;</span>
+          <div>
+            <h3>Safety Always Comes Before Speed</h3>
+            <p>
+              Donated food must never be assumed safe to eat without proper checking. Every rescue depends on careful inspection of dates, packaging, cleanliness, and temperature under local food-safety guidance. Items not suitable for eating—such as clean fruit and vegetable trimmings—can be redirected to compost instead.
+            </p>
+          </div>
+        </aside>
+
+        <div class="module-nav-bar" data-nav-mount></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 4 (MODULE 3): SHARE SURPLUS FOOD (SAMPLE FORM)
+         ==================================================================== -->
+    <section class="page-view" id="page-share" data-page="share" aria-labelledby="share-title" hidden>
+      <div class="container module-container">
+        <div class="module-header">
+          <span class="module-badge">Module 3 of 9 &middot; Safe Sharing Practice</span>
+          <h1 id="share-title">Share Surplus Food Safely</h1>
+          <p class="lead">
+            Before offering surplus food, check how it was stored and make sure it meets local food-safety standards. Try out the sample donation form below to see what details help volunteers coordinate safely.
+          </p>
+        </div>
+
+        <div class="two-col-grid form-split">
+          <div class="content-card">
+            <h2>Quick Safety Checklist</h2>
+            <ul class="check-list">
+              <li>Check packaging seals, freshness, and "use by" or "best before" labels.</li>
+              <li>Keep cold foods chilled and follow local time-and-temperature rules for prepared meals.</li>
+              <li>Never offer food that has been left out too long, smells off, or shows signs of spoilage.</li>
+              <li>Separate clean plant scraps meant for compost from edible food items.</li>
+            </ul>
+
+            <div class="demo-notice">
+              <strong>Sample Form Notice:</strong> This is a student-project sample form. Submitting it demonstrates validation and confirmation only—no personal data is stored or sent anywhere.
+            </div>
+
+            <div class="sample-preview-card" id="surplus-preview-card" hidden>
+              <h3>Sample Submission Summary</h3>
+              <p id="surplus-preview-text"></p>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <span class="sample-pill">Sample Demo Form</span>
+            <h2>Surplus Food Details</h2>
+            <form id="surplus-form" novalidate>
+              <div class="form-group">
+                <label for="surplus-food-type">Food Type <span class="req" aria-hidden="true">*</span></label>
+                <select id="surplus-food-type" name="foodType" required>
+                  <option value="">Choose a food type...</option>
+                  <option value="Fresh Fruits & Vegetables">Fresh Fruits &amp; Vegetables</option>
+                  <option value="Bread & Baked Goods">Bread &amp; Baked Goods</option>
+                  <option value="Sealed Dry / Packaged Goods">Sealed Dry / Packaged Goods</option>
+                  <option value="Prepared Food (Temperature-Checked)">Prepared Food (Temperature-Checked)</option>
+                  <option value="Clean Plant Scraps (Compost Only)">Clean Plant Scraps (Compost Only)</option>
+                </select>
+                <span class="field-error" id="surplus-type-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="surplus-quantity">Quantity <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="surplus-quantity" name="quantity" placeholder="e.g., 4 kg of apples or 10 bread loaves" autocomplete="off" required>
+                <span class="field-error" id="surplus-qty-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="surplus-location">Pickup Location <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="surplus-location" name="location" placeholder="e.g., Oak Street Community Center" autocomplete="off" required>
+                <span class="field-error" id="surplus-loc-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="surplus-contact">Sample Contact Details <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="surplus-contact" name="contact" placeholder="e.g., Demo Name / demo@example.com" autocomplete="off" required>
+                <span class="field-error" id="surplus-contact-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="surplus-safety-check" required>
+                  <span>
+                    I understand donated food must be checked for freshness and handled according to local food-safety guidance, and should never be assumed safe without proper inspection. <span class="req" aria-hidden="true">*</span>
+                  </span>
+                </label>
+                <span class="field-error" id="surplus-safety-error" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Test Sample Submission</button>
+              <div class="form-status" id="surplus-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="module-nav-bar" data-nav-mount></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 5 (MODULE 4): COMPOSTING SUITABLE FOOD SCRAPS
+         ==================================================================== -->
+    <section class="page-view" id="page-compost" data-page="compost" aria-labelledby="compost-title" hidden>
+      <div class="container module-container">
+        <div class="module-header">
+          <span class="module-badge">Module 4 of 9 &middot; Nature's Recycling</span>
+          <h1 id="compost-title">Composting Suitable Food Scraps</h1>
+          <p class="lead">
+            When plant scraps cannot be eaten, composting turns them back into dark, nutrient-rich soil conditioner—as long as only suitable materials go into the bin.
+          </p>
+        </div>
+
+        <div class="compost-columns">
+          <div class="compost-list-card compost-yes">
+            <h2>&#10004; Suitable for Compost</h2>
+            <ul>
+              <li><strong>Fruit &amp; Vegetable Peels:</strong> Carrot tops, banana skins, potato peels, apple cores.</li>
+              <li><strong>Kitchen Plant Bits:</strong> Coffee grounds, paper tea bags (without plastic), crushed eggshells.</li>
+              <li><strong>Dry "Brown" Materials:</strong> Dry fallen leaves, small twigs, shredded plain cardboard, sawdust from untreated wood.</li>
+            </ul>
+          </div>
+
+          <div class="compost-list-card compost-no">
+            <h2>&#10006; Keep Out of Compost</h2>
+            <ul>
+              <li><strong>Animal Products:</strong> Meat, fish, bones, cheese, and dairy (attract pests and cause odors).</li>
+              <li><strong>Oils &amp; Sauces:</strong> Greasy leftovers or heavy cooking oils that slow down healthy microbes.</li>
+              <li><strong>Non-Biodegradables:</strong> Produce stickers, plastic wrap, foil, or diseased garden plants.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="diagram-flow-card">
+          <h2>How Compost Is Made in 4 Simple Stages</h2>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <h3>Collect Clean Scraps</h3>
+              <p>Gather only suitable plant scraps ("greens") and dry leaves or shredded paper ("browns").</p>
+            </div>
+            <div class="flow-connector" aria-hidden="true">&rarr;</div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <h3>Balance &amp; Layer</h3>
+              <p>Mix roughly two parts dry browns to one part moist greens so air can circulate cleanly.</p>
+            </div>
+            <div class="flow-connector" aria-hidden="true">&rarr;</div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <h3>Turn &amp; Moisten</h3>
+              <p>Keep the pile damp like a wrung-out sponge and turn it every week or two to help microbes work.</p>
+            </div>
+            <div class="flow-connector" aria-hidden="true">&rarr;</div>
+            <div class="flow-step">
+              <div class="flow-num">4</div>
+              <h3>Harvest Rich Humus</h3>
+              <p>In a few months, scraps break down into earthy-smelling compost ready for gardens and saplings.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-nav-bar" data-nav-mount></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 6 (MODULE 5): PLANTATION AND GARDENING
+         ==================================================================== -->
+    <section class="page-view" id="page-plantation" data-page="plantation" aria-labelledby="plantation-title" hidden>
+      <div class="container module-container">
+        <div class="module-header">
+          <span class="module-badge">Module 5 of 9 &middot; Growing Greener Communities</span>
+          <h1 id="plantation-title">Supporting Plantations and Community Gardens</h1>
+          <p class="lead">
+            Finished compost connects food-waste reduction directly to tree planting and local food growing—helping young saplings and garden beds thrive naturally.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="illustration-card">
+            <img
+              src="assets/compost-plantations.jpg"
+              alt="Wooden compost bin turning suitable fruit and vegetable scraps into dark soil that nourishes community garden plants and young plantation trees"
+              width="680"
+              height="520"
+            >
+          </div>
+
+          <div class="content-card">
+            <h2>How Compost Helps Plants &amp; Trees</h2>
+            <ul class="icon-list">
+              <li>
+                <span class="emoji-badge" aria-hidden="true">&#127795;</span>
+                <div>
+                  <strong>Nourishes Young Saplings:</strong> Mixing mature compost around tree pits gives saplings steady organic nutrients as roots establish.
+                </div>
+              </li>
+              <li>
+                <span class="emoji-badge" aria-hidden="true">&#128166;</span>
+                <div>
+                  <strong>Improves Soil Moisture:</strong> Compost acts like a sponge, helping plantation soil hold water longer during warm, dry days.
+                </div>
+              </li>
+              <li>
+                <span class="emoji-badge" aria-hidden="true">&#129419;</span>
+                <div>
+                  <strong>Builds Living Soil:</strong> Encourages earthworms and helpful microbes that keep community garden beds loose and fertile without harsh chemicals.
+                </div>
+              </li>
+              <li>
+                <span class="emoji-badge" aria-hidden="true">&#129382;</span>
+                <div>
+                  <strong>Closes the Community Loop:</strong> School gardens and neighborhood plantations can grow fresh herbs and vegetables right where compost was created.
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="module-nav-bar" data-nav-mount></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 7 (MODULE 6): GET INVOLVED
+         ==================================================================== -->
+    <section class="page-view" id="page-involved" data-page="involved" aria-labelledby="involved-title" hidden>
+      <div class="container module-container">
+        <div class="module-header">
+          <span class="module-badge">Module 6 of 9 &middot; Community Action</span>
+          <h1 id="involved-title">How You Can Get Involved</h1>
+          <p class="lead">
+            Whether you are a student, neighbor, local shop, or community club, there is a welcoming way to take part in food rescue and plantation care.
+          </p>
+        </div>
+
+        <div class="roles-grid-4">
+          <article class="role-tile">
+            <span class="role-icon" aria-hidden="true">&#127891;</span>
+            <h3>Students</h3>
+            <ul>
+              <li>Start a school lunch-share or clean-compost sorting station.</li>
+              <li>Help water and mulch saplings at school or park planting days.</li>
+              <li>Create posters reminding classmates to take only what they can eat.</li>
+            </ul>
+          </article>
+
+          <article class="role-tile">
+            <span class="role-icon" aria-hidden="true">&#128690;</span>
+            <h3>Volunteers</h3>
+            <ul>
+              <li>Pick up surplus produce from local bakeries or markets by bike or car.</li>
+              <li>Learn basic food-safety handling and container hygiene checklists.</li>
+              <li>Assist at weekend compost turning and garden bed preparation.</li>
+            </ul>
+          </article>
+
+          <article class="role-tile">
+            <span class="role-icon" aria-hidden="true">&#129365;</span>
+            <h3>Donors</h3>
+            <ul>
+              <li>Inspect surplus items carefully before offering them for pickup.</li>
+              <li>Keep edible food chilled/clean and separate compost-only plant scraps.</li>
+              <li>Share clear pickup times so fresh items move quickly.</li>
+            </ul>
+          </article>
+
+          <article class="role-tile">
+            <span class="role-icon" aria-hidden="true">&#129309;</span>
+            <h3>Community Groups</h3>
+            <ul>
+              <li>Coordinate safe distribution through pantries and neighborhood kitchens.</li>
+              <li>Verify food condition upon arrival under local safety rules.</li>
+              <li>Host seasonal tree-planting workshops using finished compost.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="content-card pledge-card">
+          <h2>Pick a Role to Try (Interactive Activity)</h2>
+          <p>Choose an activity below to see a quick starter tip:</p>
+          <div class="pledge-buttons" role="group" aria-label="Role starter tips">
+            <button type="button" class="chip-btn" data-role="student">Student Helper</button>
+            <button type="button" class="chip-btn" data-role="volunteer">Pickup Volunteer</button>
+            <button type="button" class="chip-btn" data-role="donor">Careful Donor</button>
+            <button type="button" class="chip-btn" data-role="garden">Garden &amp; Tree Steward</button>
+          </div>
+          <div class="pledge-output" id="pledge-output" aria-live="polite">
+            Select a role above for a practical first step you can take this week.
+          </div>
+        </div>
+
+        <div class="module-nav-bar" data-nav-mount></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 8 (MODULE 7): FOOD-WASTE TIPS AT HOME
+         ==================================================================== -->
+    <section class="page-view" id="page-tips" data-page="tips" aria-labelledby="tips-title" hidden>
+      <div class="container module-container">
+        <div class="module-header">
+          <span class="module-badge">Module 7 of 9 &middot; Everyday Habits</span>
+          <h1 id="tips-title">Practical Tips for Reducing Food Waste at Home</h1>
+          <p class="lead">
+            Small kitchen habits keep food fresh longer, save money, and keep families safe—while leaving fewer edible items to throw away.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="illustration-card">
+            <img
+              src="assets/safe-storage-tips.jpg"
+              alt="Neatly labeled glass jars and sealed containers holding fresh herbs, berries, and sliced vegetables beside a potted basil plant"
+              width="640"
+              height="480"
+            >
+          </div>
+
+          <div class="tips-stack">
+            <article class="tip-box">
+              <h2>&#128221; 1. Smart Meal Planning</h2>
+              <p>
+                Check your fridge and pantry before shopping, plan 3&ndash;4 flexible meals for the week, and buy smaller amounts of delicate greens so nothing wilts unused.
+              </p>
+            </article>
+
+            <article class="tip-box">
+              <h2>&#129482; 2. Proper Food Storage</h2>
+              <p>
+                Keep your fridge at 4&deg;C (40&deg;F) or below, place older items at the front ("First In, First Out"), and store ethylene producers like apples and bananas away from leafy greens.
+              </p>
+            </article>
+
+            <article class="tip-box">
+              <h2>&#127859; 3. Safe Ways to Use Leftovers</h2>
+              <p>
+                Cool and refrigerate cooked dishes promptly (within 2 hours, or 1 hour in hot weather), label containers with the date, reheat thoroughly, and check local food-safety time limits—when in doubt, inspect carefully and never eat spoiled food.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="module-nav-bar" data-nav-mount></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 9 (MODULE 8): SHORT KNOWLEDGE CHECK / QUIZ
+         ==================================================================== -->
+    <section class="page-view" id="page-quiz" data-page="quiz" aria-labelledby="quiz-title" hidden>
+      <div class="container module-container">
+        <div class="module-header">
+          <span class="module-badge">Module 8 of 9 &middot; Quick Knowledge Check</span>
+          <h1 id="quiz-title">Check What You Learned</h1>
+          <p class="lead">
+            Answer these four quick questions to review key ideas about safe food rescue, composting, and supporting plantations.
+          </p>
+        </div>
+
+        <div class="quiz-list" id="quiz-list">
+          <fieldset class="quiz-card" data-question="q1">
+            <legend>1. Before donating or serving rescued surplus food, what is essential to do?</legend>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="a">
+                <span>Assume it is automatically safe if it looks okay from a distance.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="b">
+                <span>Check freshness, packaging, and storage temperature following local food-safety guidance.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q1" value="c">
+                <span>Mix cooked food and raw vegetable peels into the same box.</span>
+              </label>
+            </div>
+            <div class="quiz-feedback" id="feedback-q1" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-card" data-question="q2">
+            <legend>2. Which group of scraps is suitable for a community compost bin?</legend>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="a">
+                <span>Fruit and vegetable peels, coffee grounds, crushed eggshells, and dry leaves.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="b">
+                <span>Meat scraps, cheese, and heavy cooking oil.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q2" value="c">
+                <span>Plastic fruit stickers and glossy food wrappers.</span>
+              </label>
+            </div>
+            <div class="quiz-feedback" id="feedback-q2" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-card" data-question="q3">
+            <legend>3. How does mature compost help tree plantations and community gardens?</legend>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="a">
+                <span>It blocks water from reaching plant roots.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="b">
+                <span>It adds gentle nutrients, helps soil hold moisture, and supports healthy root growth.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q3" value="c">
+                <span>It replaces sunlight completely for young saplings.</span>
+              </label>
+            </div>
+            <div class="quiz-feedback" id="feedback-q3" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="quiz-card" data-question="q4">
+            <legend>4. What is a helpful habit for reducing food waste safely at home?</legend>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="a">
+                <span>Label leftovers with dates, keep the fridge cold, and rotate older foods to the front.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="b">
+                <span>Leave cooked leftovers on the counter overnight before refrigerating.</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="q4" value="c">
+                <span>Buy extra perishable items without checking what is already at home.</span>
+              </label>
+            </div>
+            <div class="quiz-feedback" id="feedback-q4" aria-live="polite"></div>
+          </fieldset>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="check-quiz-btn">Check My Answers</button>
+          <button type="button" class="btn btn-secondary" id="reset-quiz-btn">Try Quiz Again</button>
+        </div>
+        <div class="form-status" id="quiz-summary" role="status" aria-live="polite"></div>
+
+        <div class="module-nav-bar" data-nav-mount></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PAGE 10 (MODULE 9): CONTACT AND THANK YOU / COMPLETION SCREEN
+         ==================================================================== -->
+    <section class="page-view" id="page-contact" data-page="contact" aria-labelledby="contact-title" hidden>
+      <div class="container module-container">
+        <div class="completion-banner">
+          <span class="completion-icon" aria-hidden="true">&#127793;</span>
+          <span class="module-badge">Module 9 of 9 &middot; Journey Complete!</span>
+          <h1 id="contact-title">Thank You for Exploring Food Rescue!</h1>
+          <p class="lead">
+            Congratulations, <strong id="completion-user-name">Friend</strong>! You have completed all the learning modules on reducing food waste, rescuing surplus food safely, composting suitable scraps, and supporting local plantations.
+          </p>
+          <div class="completion-actions">
+            <button type="button" class="btn btn-secondary" id="review-modules-btn">Review Modules</button>
+            <button type="button" class="btn btn-earth" id="start-again-btn">Start Again from Beginning</button>
+          </div>
+        </div>
+
+        <div class="two-col-grid form-split">
+          <div class="content-card">
+            <h2>Get in Touch (Demo Hub Info)</h2>
+            <p>
+              Want to connect a school club, neighborhood garden, plantation drive, or local food group? Send a sample message or review our community contact info below.
+            </p>
+            <ul class="contact-details-list">
+              <li><strong>Project Email:</strong> hello@foodrescue-demo.org</li>
+              <li><strong>Community Hub:</strong> Greenway Garden &amp; Compost Center</li>
+              <li><strong>Safety Reminder:</strong> Always follow local public health and food-safety guidelines when rescuing or sharing food.</li>
+            </ul>
+            <div class="demo-notice">
+              <strong>Demo Form Notice:</strong> This contact form is for demonstration in a student project and does not store or transmit personal information.
+            </div>
+          </div>
+
+          <div class="form-card">
+            <span class="sample-pill">Sample Contact Form</span>
+            <h2>Send a Friendly Message</h2>
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contact-name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="contact-name" name="name" placeholder="Your name" autocomplete="off" required>
+                <span class="field-error" id="contact-name-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="contact-email" name="email" placeholder="you@example.com" autocomplete="off" required>
+                <span class="field-error" id="contact-email-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="contact-message" name="message" rows="4" placeholder="Share a question, idea, or community garden note..." required></textarea>
+                <span class="field-error" id="contact-message-error" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Send Sample Message</button>
+              <div class="form-status" id="contact-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="module-nav-bar" data-nav-mount></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Food Rescue – Food Waste Reduction and Plantation</strong> &middot; Educational Student Prototype</p>
+      <p class="footer-note">Demo only: no real passwords or personal data are stored. Always inspect donated food under local food-safety guidance.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
